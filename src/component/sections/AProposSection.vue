@@ -1,12 +1,17 @@
+<script setup lang="ts">
+import { theme } from '@/theme';
+</script>
+
 <template>
   <section
     id="a-propos"
-    class="profile-section section-shell"
+    :class="['profile-section', { 'section-shell': theme === 'classic' }]"
     tabindex="-1"
     aria-labelledby="profile-title"
   >
+    <div :class="{ 'section-shell': theme === 'persona' }">
     <div class="section-heading">
-      <p class="eyebrow">01 / À propos</p>
+      <p class="eyebrow">{{ theme === 'persona' ? 'Statut' : '01 / À propos' }}</p>
     </div>
     <div class="profile-layout">
       <div class="profile-title-block">
@@ -21,6 +26,11 @@
         </a>
       </div>
       <div class="profile-copy">
+        <dl v-if="theme === 'persona'" class="status-card">
+          <div><dt>Nom</dt><dd>Houcine Drifi</dd></div>
+          <div><dt>Classe</dt><dd>Étudiant en informatique</dd></div>
+          <div><dt>Entraînement</dt><dd>Java · Python · Web · Bases de données</dd></div>
+        </dl>
         <p class="profile-intro">
           Ce qui me plaît dans le développement, c’est de comprendre comment
           une application fonctionne, puis d’essayer de la construire moi-même.
@@ -31,6 +41,7 @@
           À côté, j’essaie de mettre tout ça en pratique avec des projets personnels.
         </p>
       </div>
+    </div>
     </div>
   </section>
 </template>

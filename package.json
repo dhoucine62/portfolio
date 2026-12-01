@@ -12,6 +12,8 @@
     "type-check": "vue-tsc --build"
   },
   "dependencies": {
+    "@fontsource/barlow": "^5.3.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
     "@tailwindcss/vite": "^4.3.3",
     "present": "^1.0.0",
     "scripts": "^0.1.0",
