@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue';
-import { theme } from '@/theme';
+import { onMounted, onUnmounted, ref } from 'vue';
+import { cvUrl } from '@/data/portfolio';
 
 const links = [
   { label: 'Accueil', href: '#accueil', number: '01' },
@@ -10,7 +10,6 @@ const links = [
 ];
 const activeSection = ref('#accueil');
 let observer: IntersectionObserver | undefined;
-const cvUrl = `${import.meta.env.BASE_URL}CV_2026-11-09_Houcine_Drifi.pdf`;
 
 function handleShortcut(event: KeyboardEvent) {
   const target = event.target;
@@ -26,22 +25,16 @@ function handleShortcut(event: KeyboardEvent) {
     document.querySelector<HTMLAnchorElement>(`.main-nav a[href="${link.href}"]`)?.click();
   }
 }
-function observeSections() {
-  observer?.disconnect();
-  for (const link of links) {
-    const section = document.querySelector(link.href);
-    if (section) observer?.observe(section);
-  }
-}
-// L'accueil est remplacé quand le design change : il faut le suivre à nouveau.
-watch(theme, observeSections, { flush: 'post' });
 onMounted(() => {
   observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (entry.isIntersecting) activeSection.value = `#${entry.target.id}`;
     }
   }, { rootMargin: '-15% 0px -55% 0px', threshold: 0 });
-  observeSections();
+  for (const link of links) {
+    const section = document.querySelector(link.href);
+    if (section) observer.observe(section);
+  }
   window.addEventListener('keydown', handleShortcut);
 });
 onUnmounted(() => {
@@ -54,8 +47,7 @@ onUnmounted(() => {
   <a class="skip-link" href="#accueil">Aller au contenu</a>
   <header class="site-header">
     <a class="brand" href="#accueil" aria-label="Houcine Drifi — accueil">
-      <span v-if="theme === 'persona'" class="brand-mark" aria-hidden="true"><span>HD</span></span>
-      <span v-else class="brand-mark">h<span>d</span>.</span>
+      <span class="brand-mark">h<span>d</span>.</span>
       <span class="brand-caption">Houcine Drifi<span>Portfolio</span></span>
     </a>
     <nav class="main-nav" aria-label="Navigation principale">

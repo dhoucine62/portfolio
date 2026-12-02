@@ -1,28 +1,36 @@
 <script setup lang="ts">
 import { nextTick, onMounted, onUnmounted, ref } from 'vue';
-import { theme } from '@/theme';
+import { theme, view, toView, type View } from '@/theme';
 
 // Durée totale ; la page se déplace au milieu, quand l'écran est couvert.
 const DURATION = 1150;
 
 const sections = {
+  '#accueil': { variant: 'about', title: 'Menu', word: 'MENU' },
   '#a-propos': { variant: 'about', title: 'À propos', word: 'STATUS' },
   '#competences': { variant: 'skills', title: 'Compétences', word: 'SKILL' },
   '#projets': { variant: 'projects', title: 'Projets', word: 'QUEST' },
 } as const;
-type Hash = keyof typeof sections;
 
-const playing = ref<typeof sections[Hash]>();
+const playing = ref<typeof sections[View]>();
 // Point de départ de l'onde : l'endroit du clic.
 const origin = ref({ x: '50%', y: '50%' });
 const timers: number[] = [];
 
-async function goTo(hash: Hash) {
-  if (window.location.hash !== hash) history.pushState(null, '', hash);
+async function show(next: View) {
+  view.value = next;
   await nextTick();
-  const section = document.querySelector<HTMLElement>(hash);
-  section?.scrollIntoView({ behavior: 'instant' });
-  section?.focus({ preventScroll: true });
+  document.getElementById(next.slice(1))?.focus({ preventScroll: true });
+}
+
+function goTo(next: View) {
+  if (window.location.hash !== next) history.pushState(null, '', next);
+  void show(next);
+}
+
+// Boutons précédent / suivant du navigateur.
+function syncWithUrl() {
+  void show(toView(window.location.hash));
 }
 
 function handleClick(event: MouseEvent) {
@@ -30,22 +38,31 @@ function handleClick(event: MouseEvent) {
     event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
     !(event.target instanceof Element)) return;
   const hash = event.target.closest('a')?.getAttribute('href');
-  if (!hash || !(hash in sections) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!hash || !(hash in sections)) return;
 
   event.preventDefault();
-  if (playing.value) return;
+  const next = hash as View;
+  if (playing.value || next === view.value) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    goTo(next);
+    return;
+  }
   // Au clavier, le clic n'a pas de position : l'onde part alors du centre.
   origin.value = event.detail ? { x: `${event.clientX}px`, y: `${event.clientY}px` } : { x: '50%', y: '50%' };
-  playing.value = sections[hash as Hash];
+  playing.value = sections[next];
   timers.push(
-    window.setTimeout(() => void goTo(hash as Hash), DURATION / 2),
+    window.setTimeout(() => goTo(next), DURATION / 2),
     window.setTimeout(() => { playing.value = undefined; }, DURATION),
   );
 }
 
-onMounted(() => document.addEventListener('click', handleClick));
+onMounted(() => {
+  document.addEventListener('click', handleClick);
+  window.addEventListener('popstate', syncWithUrl);
+});
 onUnmounted(() => {
   document.removeEventListener('click', handleClick);
+  window.removeEventListener('popstate', syncWithUrl);
   timers.forEach(window.clearTimeout);
 });
 </script>

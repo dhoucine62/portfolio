@@ -10,6 +10,12 @@ const themes = {
   persona: { css: personaCss, color: '#050b2e', favicon: `${base}favicon-persona.svg` },
 };
 
+const views = ['#accueil', '#a-propos', '#competences', '#projets'] as const;
+export type View = typeof views[number];
+export const toView = (hash: string): View => views.find((v) => v === hash) ?? '#accueil';
+// Écran affiché en mode Persona.
+export const view = ref<View>('#accueil');
+
 // L'ancien design est la page de base à chaque ouverture du site.
 export const theme = ref<Theme>('classic');
 

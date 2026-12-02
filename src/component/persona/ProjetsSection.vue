@@ -1,21 +1,19 @@
 <script setup lang="ts">
 import GithubStats from '@/component/GithubStats.vue';
 
-import { theme } from '@/theme';
-
 const baseUrl = import.meta.env.BASE_URL;
 </script>
 
 <template>
   <section
     id="projets"
-    :class="['projects-section', { 'section-shell': theme === 'classic' }]"
+    class="projects-section"
     tabindex="-1"
     aria-labelledby="projects-title"
   >
-    <div :class="{ 'section-shell': theme === 'persona' }">
+    <div class="section-shell">
     <div class="section-heading">
-      <p class="eyebrow">{{ theme === 'persona' ? 'Projets' : '03 / Projets' }}</p>
+      <p class="eyebrow">Projets</p>
     </div>
     <div class="projects-heading">
       <h2 id="projects-title">Ce que <span>je fais.</span></h2>
@@ -104,12 +102,12 @@ const baseUrl = import.meta.env.BASE_URL;
       <a
         class="project-visual"
         href="#accueil"
-        aria-label="Revoir l’accueil de mon portfolio"
+        aria-label="Revenir au menu principal"
       >
         <div class="project-preview" aria-hidden="true">
-          <span class="preview-top">{{ theme === 'persona' ? 'Pause' : 'hd.' }}<span>Mon portfolio</span></span>
-          <span class="preview-title">HOUCINE<br /><span>{{ theme === 'persona' ? 'DRIFI' : 'DRIFI.' }}</span></span>
-          <span class="preview-bottom">Étudiant en informatique <span>{{ theme === 'persona' ? '▶' : '↗' }}</span></span>
+          <span class="preview-top">Pause<span>Mon portfolio</span></span>
+          <span class="preview-title">HOUCINE<br /><span>DRIFI</span></span>
+          <span class="preview-bottom">Étudiant en informatique <span>▶</span></span>
         </div>
       </a>
       <div class="project-info">

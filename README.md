@@ -44,15 +44,14 @@ npm run type-check
 
 ```text
 .github/workflows/deploy.yml                  Vérification et déploiement GitHub Pages
-src/pages/Home.vue                           Assemblage des sections
-src/component/sections/AccueilSection.vue      Accueil et menu
-src/component/sections/AProposSection.vue      Présentation
-src/component/sections/CompetencesSection.vue  Section compétences
-src/component/sections/ProjetsSection.vue      Projets et statistiques GitHub
-src/component/                              Composants communs
-src/component/classic/                      Variantes propres au design classique
-src/component/SectionTransition.vue         Animations entre sections (mode Persona)
-src/component/ThemeSwitch.vue               Bouton et animation de changement de design
+src/App.vue                                  Choix entre les deux designs
+src/data/portfolio.ts                        Liens et langages partagés
+src/component/classic/                       Design classique (une longue page)
+src/component/persona/                       Mode Persona (un seul écran et son menu)
+src/component/SectionTransition.vue          Animations entre les écrans Persona
+src/component/ThemeSwitch.vue                Encart et bouton du mode Persona
+src/component/ThemeWipe.vue                  Animation de changement de design
+src/themeSwitch.ts                           Changement de design
 src/theme.ts                                Design actif (classique par défaut)
 src/themes/classic.css                      Styles du design classique
 src/themes/persona.css                      Styles du mode jeu vidéo
@@ -61,7 +60,7 @@ public/fonts/                               Police locale et licence
 public/projects/                            Captures et sources des visuels
 ```
 
-Les captures des projets et leurs sources sont documentées dans [public/projects/README.md](public/projects/README.md). La police du design classique est distribuée avec sa [licence SIL Open Font License](public/fonts/OFL-BarlowCondensed.txt). Les polices Barlow et Barlow Condensed du mode jeu vidéo sont installées via les paquets [Fontsource](https://fontsource.org/) et distribuées sous licence SIL Open Font License.
+Les captures des projets et leurs sources sont documentées dans [public/projects/README.md](public/projects/README.md). La police du design classique est distribuée avec sa [licence SIL Open Font License](public/fonts/OFL-BarlowCondensed.txt). Les polices Barlow et Barlow Condensed (mode Persona) sont installées via les paquets [Fontsource](https://fontsource.org/) et distribuées sous licence SIL Open Font License.
 
 ## Droits d’utilisation
 

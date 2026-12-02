@@ -1,17 +1,13 @@
-<script setup lang="ts">
-import { theme } from '@/theme';
-</script>
-
 <template>
   <section
     id="a-propos"
-    :class="['profile-section', { 'section-shell': theme === 'classic' }]"
+    class="profile-section"
     tabindex="-1"
     aria-labelledby="profile-title"
   >
-    <div :class="{ 'section-shell': theme === 'persona' }">
+    <div class="section-shell">
     <div class="section-heading">
-      <p class="eyebrow">{{ theme === 'persona' ? 'Statut' : '01 / À propos' }}</p>
+      <p class="eyebrow">Statut</p>
     </div>
     <div class="profile-layout">
       <div class="profile-title-block">
@@ -26,7 +22,7 @@ import { theme } from '@/theme';
         </a>
       </div>
       <div class="profile-copy">
-        <dl v-if="theme === 'persona'" class="status-card">
+        <dl class="status-card">
           <div><dt>Nom</dt><dd>Houcine Drifi</dd></div>
           <div><dt>Classe</dt><dd>Étudiant en informatique</dd></div>
           <div><dt>Entraînement</dt><dd>Java · Python · Web · Bases de données</dd></div>

@@ -1,5 +1,9 @@
-<script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue';
+<script lang="ts">
+interface Stats {
+  repositories: number;
+  stars: number;
+  followers: number;
+}
 
 interface GitHubProfile {
   public_repos: number;
@@ -11,10 +15,17 @@ interface GitHubRepository {
   fork: boolean;
 }
 
+// Évite de rappeler l’API (limitée) à chaque réouverture de la section.
+let cache: Stats | undefined;
+</script>
+
+<script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue';
+
 const username = 'dhoucine62';
 const profileUrl = `https://github.com/${username}`;
-const status = ref<'loading' | 'ready' | 'error'>('loading');
-const stats = ref<{ repositories: number; stars: number; followers: number }>();
+const status = ref<'loading' | 'ready' | 'error'>(cache ? 'ready' : 'loading');
+const stats = ref<Stats | undefined>(cache);
 let controller: AbortController | undefined;
 
 async function fetchGitHub<T>(path: string, signal: AbortSignal): Promise<T> {
@@ -55,6 +66,7 @@ async function loadStats() {
       stars: repositories.reduce((total, repo) => total + (!repo.fork && Number.isInteger(repo.stargazers_count) ? repo.stargazers_count : 0), 0),
       followers: profile.followers,
     };
+    cache = stats.value;
     status.value = 'ready';
   } catch {
     if (controller === request) status.value = 'error';
@@ -63,7 +75,7 @@ async function loadStats() {
   }
 }
 
-onMounted(loadStats);
+onMounted(() => { if (!cache) void loadStats(); });
 onUnmounted(() => {
   controller?.abort();
   controller = undefined;

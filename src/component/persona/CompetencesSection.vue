@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import Competences from '@/component/Competences.vue';
-import CompetencesClassique from '@/component/classic/CompetencesClassique.vue';
-import { theme } from '@/theme';
+import Competences from './Competences.vue';
 </script>
 
 <template>
@@ -13,7 +11,7 @@ import { theme } from '@/theme';
   >
     <div class="section-shell">
       <div class="section-heading">
-        <p class="eyebrow">{{ theme === 'persona' ? 'Compétences' : '02 / Compétences' }}</p>
+        <p class="eyebrow">Compétences</p>
       </div>
       <div class="skills-heading">
         <h2 id="skills-title">Ce que <span>j’apprends.</span></h2>
@@ -21,8 +19,7 @@ import { theme } from '@/theme';
           Des langages vus en cours ou essayés dans mes projets.<br />Je continue à les pratiquer.
         </p>
       </div>
-      <Competences v-if="theme === 'persona'" />
-      <CompetencesClassique v-else />
+      <Competences />
       <p class="learning-line">
         En ce moment, j’expérimente aussi <strong>Vue</strong> et <strong>React</strong> pour les interfaces web.
       </p>
