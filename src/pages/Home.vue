@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import Navbar from './Navbar.vue';
-import Footer from './Footer.vue';
+import Navbar from '@/component/Navbar.vue';
+import Footer from '@/component/Footer.vue';
 import GithubStats from '@/component/GithubStats.vue';
-import ThemeSwitch from '@/component/ThemeSwitch.vue';
 import { githubUrl, languages } from '@/data/portfolio';
 
 const base = import.meta.env.BASE_URL;
@@ -147,8 +146,6 @@ const menu = [
       </article>
       <GithubStats />
     </section>
-
-    <ThemeSwitch />
   </main>
   <Footer />
 </template>

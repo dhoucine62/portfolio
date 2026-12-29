@@ -21,7 +21,7 @@ function handleShortcut(event: KeyboardEvent) {
   if (link) {
     event.preventDefault();
     document.querySelector<HTMLElement>(link.href)?.focus({ preventScroll: true });
-    // Même chemin qu'un clic sur le menu, animation de section comprise.
+    // Même chemin qu'un clic sur le menu.
     document.querySelector<HTMLAnchorElement>(`.main-nav a[href="${link.href}"]`)?.click();
   }
 }

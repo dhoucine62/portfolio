@@ -44,23 +44,16 @@ npm run type-check
 
 ```text
 .github/workflows/deploy.yml                  Vérification et déploiement GitHub Pages
-src/App.vue                                  Choix entre les deux designs
-src/data/portfolio.ts                        Liens et langages partagés
-src/component/classic/                       Design classique (une longue page)
-src/component/persona/                       Mode Persona (un seul écran et son menu)
-src/component/SectionTransition.vue          Animations entre les écrans Persona
-src/component/ThemeSwitch.vue                Encart et bouton du mode Persona
-src/component/ThemeWipe.vue                  Animation de changement de design
-src/themeSwitch.ts                           Changement de design
-src/theme.ts                                Design actif (classique par défaut)
-src/themes/classic.css                      Styles du design classique
-src/themes/persona.css                      Styles du mode jeu vidéo
+src/pages/Home.vue                           Contenu de la page
+src/component/                               Navigation, pied de page et statistiques GitHub
+src/data/portfolio.ts                        Liens et langages
+src/style.css                                Styles du site
 public/icon/                                Icônes des langages
 public/fonts/                               Police locale et licence
 public/projects/                            Captures et sources des visuels
 ```
 
-Les captures des projets et leurs sources sont documentées dans [public/projects/README.md](public/projects/README.md). La police du design classique est distribuée avec sa [licence SIL Open Font License](public/fonts/OFL-BarlowCondensed.txt). Les polices Barlow et Barlow Condensed (mode Persona) sont installées via les paquets [Fontsource](https://fontsource.org/) et distribuées sous licence SIL Open Font License.
+Les captures des projets et leurs sources sont documentées dans [public/projects/README.md](public/projects/README.md). La police Barlow Condensed est distribuée avec sa [licence SIL Open Font License](public/fonts/OFL-BarlowCondensed.txt).
 
 ## Droits d’utilisation
 
